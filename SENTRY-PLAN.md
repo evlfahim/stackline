@@ -28,7 +28,7 @@ Core lives in src/core as a pure ESM module (createGame, placeTile, undo, getDai
 ## Steps
 - [x] 1. Set up Vite + TypeScript + Vitest project with npm scripts and a passing smoke test
 - [x] 2. Implement seeded RNG and daily seed derivation from the local date
-- [ ] 3. Implement core tower model: tile spawn, placement, overlap cut, score, height
+- [x] 3. Implement core tower model: tile spawn, placement, overlap cut, score, height
 - [ ] 4. Implement undo stack and reset logic in core
 - [ ] 5. Implement localStorage leaderboard module (per-day and all-time)
 - [ ] 6. Build canvas UI: falling tile, controls, HUD, daily seed badge
