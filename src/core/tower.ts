@@ -1,6 +1,6 @@
-// Core tower model: tile spawn, placement, overlap cut, score, height.
+// Core tower model: tile spawn, placement, overlap cut, score, height, undo/reset.
 // Pure ESM, no DOM imports.
-import { mulberry32, randFloat } from './rng';
+import { mulberry32, randFloat, type Rng } from './rng';
 
 export interface Tile {
   /** Left edge in world units (world is centered on x = 0). */
@@ -20,13 +20,25 @@ export interface FallingTile {
 
 export type GameStatus = 'playing' | 'over';
 
+interface Snapshot {
+  tiles: Tile[];
+  falling: FallingTile | null;
+  score: number;
+  status: GameStatus;
+  rngState: number;
+}
+
 export interface GameState {
   seed: number;
   tiles: Tile[]; // index 0 is the base tile
   falling: FallingTile | null;
   score: number;
   status: GameStatus;
-  rng: () => number;
+  rng: Rng;
+  /** Snapshot taken before the most recent placement (for undo). */
+  snapshot: Snapshot | null;
+  /** Whether the single undo for this run has been used. */
+  undoUsed: boolean;
 }
 
 export const BASE_WIDTH = 200;
@@ -55,6 +67,24 @@ function spawnFalling(state: GameState): FallingTile {
   return { x, width, dir, speed: d.speed, wobble: d.wobble };
 }
 
+function takeSnapshot(state: GameState): Snapshot {
+  return {
+    tiles: state.tiles.map(t => ({ ...t })),
+    falling: state.falling ? { ...state.falling } : null,
+    score: state.score,
+    status: state.status,
+    rngState: state.rng.getState(),
+  };
+}
+
+function restoreSnapshot(state: GameState, snap: Snapshot): void {
+  state.tiles = snap.tiles.map(t => ({ ...t }));
+  state.falling = snap.falling ? { ...snap.falling } : null;
+  state.score = snap.score;
+  state.status = snap.status;
+  state.rng.setState(snap.rngState);
+}
+
 export function createGame(seed: number): GameState {
   const rng = mulberry32(seed);
   const state: GameState = {
@@ -64,6 +94,8 @@ export function createGame(seed: number): GameState {
     score: 0,
     status: 'playing',
     rng,
+    snapshot: null,
+    undoUsed: false,
   };
   state.falling = spawnFalling(state);
   return state;
@@ -105,6 +137,8 @@ export function placeTile(state: GameState): PlaceResult {
   if (state.status !== 'playing' || !state.falling) {
     return { placed: false, overlap: 0, cut: 0, score: state.score };
   }
+  // Snapshot before mutating so undo can restore this exact state.
+  state.snapshot = takeSnapshot(state);
   const f = state.falling;
   const top = state.tiles[state.tiles.length - 1];
   const left = Math.max(f.x, top.x);
@@ -122,6 +156,37 @@ export function placeTile(state: GameState): PlaceResult {
   state.score += 1;
   state.falling = spawnFalling(state);
   return { placed: true, overlap, cut, score: state.score };
+}
+
+/**
+ * Undo the most recent placement. One undo per run.
+ * Restores tiles, score, falling tile, status and RNG state.
+ * Returns true if an undo happened.
+ */
+export function undo(state: GameState): boolean {
+  if (state.undoUsed || !state.snapshot) return false;
+  restoreSnapshot(state, state.snapshot);
+  state.snapshot = null;
+  state.undoUsed = true;
+  return true;
+}
+
+/** Whether the run still has an undo available. */
+export function canUndo(state: GameState): boolean {
+  return !state.undoUsed && state.snapshot !== null;
+}
+
+/** Reset the run to a fresh state with the same seed. */
+export function reset(state: GameState): GameState {
+  const fresh = createGame(state.seed);
+  state.tiles = fresh.tiles;
+  state.falling = fresh.falling;
+  state.score = fresh.score;
+  state.status = fresh.status;
+  state.rng = fresh.rng;
+  state.snapshot = null;
+  state.undoUsed = false;
+  return state;
 }
 
 export function getScore(state: GameState): number {
