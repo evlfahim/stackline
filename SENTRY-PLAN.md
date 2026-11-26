@@ -34,5 +34,5 @@ Core lives in src/core as a pure ESM module (createGame, placeTile, undo, getDai
 - [x] 6. Build canvas UI: falling tile, controls, HUD, daily seed badge
 - [x] 7. Add game loop with speed/width/wobble difficulty ramp
 - [x] 8. Add undo/reset/share-result UI and wire to core
-- [ ] 9. Add tests for RNG, daily seed, undo, leaderboard, and placement rules
+- [x] 9. Add tests for RNG, daily seed, undo, leaderboard, and placement rules
 - [ ] 10. Write README with run instructions and plugin-wrapping guide
