@@ -32,3 +32,16 @@ button:hover:not(:disabled) { background: #2c3d61; }
 button:disabled { opacity: 0.4; cursor: not-allowed; }
 .hint { font-size: 0.75rem; color: #6d7890; line-height: 1.4; }
 @media (max-width: 760px) { #app { flex-direction: column; align-items: center; } #hud { width: 100%; max-width: 480px; } }
+
+.hidden { display: none !important; }
+.share { margin-top: 8px; padding: 10px; border: 1px solid #33415e; border-radius: 8px; background: #141b2e; display: flex; flex-direction: column; gap: 8px; }
+.share-text { margin: 0; font-size: 0.8rem; color: #cfe0ff; word-break: break-word; }
+.name-row { display: flex; gap: 6px; }
+.name-row input { flex: 1; min-width: 0; padding: 8px; border-radius: 6px; border: 1px solid #33415e; background: #0f1524; color: #e8ecf4; }
+.name-row button { padding: 8px 10px; font-size: 0.8rem; }
+.leaderboard { margin-top: 8px; padding: 10px; border: 1px solid #26304a; border-radius: 8px; background: #11182a; }
+.leaderboard h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #8b96b0; margin: 4px 0 6px; }
+.leaderboard ol { margin: 0 0 8px; padding-left: 20px; font-size: 0.8rem; }
+.leaderboard li { padding: 2px 0; display: flex; justify-content: space-between; gap: 8px; }
+.leaderboard li .pts { color: #9fd0ff; font-variant-numeric: tabular-nums; }
+.leaderboard li.empty { color: #5a657e; list-style: none; padding-left: 0; }

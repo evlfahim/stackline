@@ -26,6 +26,21 @@
           <button id="btn-undo" type="button">Undo</button>
           <button id="btn-reset" type="button">Reset</button>
         </div>
+        <div id="share-box" class="share hidden">
+          <p id="share-text" class="share-text"></p>
+          <button id="btn-share" type="button">Copy share text</button>
+          <div id="name-row" class="name-row">
+            <input id="player-name" type="text" maxlength="24" placeholder="Your name" aria-label="Player name" />
+            <button id="btn-save" type="button">Save score</button>
+          </div>
+          <p id="share-note" class="hint"></p>
+        </div>
+        <div id="leaderboard" class="leaderboard">
+          <h2>Today</h2>
+          <ol id="day-list"></ol>
+          <h2>All time</h2>
+          <ol id="all-list"></ol>
+        </div>
         <p class="hint">Click the canvas or press Space to place the falling tile.</p>
       </aside>
     </main>
