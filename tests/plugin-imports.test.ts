@@ -12,7 +12,7 @@ describe('documented plugin import paths', () => {
     const seed = getDailySeed();
     expect(typeof seed).toBe('number');
     expect(getDailySeedString()).toMatch(/^stackline-\d{4}-\d{2}-\d{2}$/);
-    const game = createGame(seed);
+    createGame(seed);
     expect(typeof tick).toBe('function');
     expect(typeof placeTile).toBe('function');
     expect(typeof undo).toBe('function');

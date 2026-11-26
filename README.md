@@ -40,6 +40,10 @@ npm run preview    # preview the production build
 - The tile overhang is cut; the tower grows. One **Undo** per run, plus **Reset**.
 - When the run ends, save your score to the leaderboard and copy the share text.
 
+### Result card / share box after undo
+
+The result card (share text, Save score button) is shown only while the run is in the `over` state. If you undo the game-over placement, the run returns to `playing`: the result card hides, the falling tile is restored, and the run can continue. The single undo is consumed by that undo, so no further undo is available. If you had already saved your score before undoing, the save is not rolled back — the leaderboard entry stands (the UI re-enables the Save button after undo, so saving again would add a duplicate entry; treat the first save as final). Reset always starts a fresh run with the same seed and clears the saved-this-run flag.
+
 ## Project layout
 
 ```

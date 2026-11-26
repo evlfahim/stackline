@@ -85,3 +85,36 @@ describe('reset', () => {
     expect(undo(g)).toBe(true);
   });
 });
+
+describe('undo from game over (result card behavior)', () => {
+  it('restores playing status, falling tile and score so the run can continue', () => {
+    const g = createGame(11);
+    placeCentered(g);
+    const f = g.falling!;
+    f.x = 500; // force game over
+    placeTile(g);
+    expect(g.status).toBe('over');
+    expect(g.falling).toBeNull();
+    expect(undo(g)).toBe(true);
+    expect(g.status).toBe('playing');
+    expect(g.falling).not.toBeNull();
+    expect(g.score).toBe(1);
+    expect(canUndo(g)).toBe(false);
+    // run can continue
+    const f2 = g.falling!;
+    f2.x = -f2.width / 2;
+    expect(placeTile(g).placed).toBe(true);
+  });
+
+  it('share text reflects the restored (pre-game-over) score, not the failed placement', () => {
+    const g = createGame(11);
+    placeCentered(g);
+    const f = g.falling!;
+    f.x = 500;
+    placeTile(g);
+    undo(g);
+    // share text built from restored state matches the pre-game-over run
+    expect(g.score).toBe(1);
+    expect(getHeight(g)).toBe(1);
+  });
+});

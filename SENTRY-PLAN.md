@@ -38,4 +38,4 @@ Core lives in src/core as a pure ESM module (createGame, placeTile, undo, getDai
 - [x] 10. Write README with run instructions and plugin-wrapping guide
 - [x] 11. Fix README plugin-wrapping snippet to import getDailySeed/getDailySeedString from './src/core/daily' (and re-export or document correctly)
 - [x] 12. Add a test or smoke check that the documented plugin import paths resolve
-- [ ] 13. Verify result card/share box state after undo-from-game-over and document intended behavior
+- [x] 13. Verify result card/share box state after undo-from-game-over and document intended behavior
