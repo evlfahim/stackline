@@ -1,0 +1,34 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(1200px 800px at 50% -10%, #1d2438 0%, #0d1017 60%);
+  color: #e8ecf4; font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+}
+#app { display: flex; gap: 24px; align-items: flex-start; padding: 24px; }
+header { text-align: center; }
+h1 { font-size: 1.6rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 8px; }
+.badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  background: #1c2740; border: 1px solid #33415e; color: #9fd0ff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem;
+}
+#stage { position: relative; }
+#game-canvas {
+  display: block; border-radius: 12px; border: 1px solid #2a3350;
+  background: linear-gradient(#141a2b, #0d1017); cursor: pointer;
+}
+#hud { width: 220px; display: flex; flex-direction: column; gap: 10px; }
+.stat { display: flex; justify-content: space-between; padding: 8px 12px; background: #151b2c; border: 1px solid #26304a; border-radius: 8px; }
+.stat .label { color: #8b96b0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.stat .value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.status { min-height: 1.4em; font-size: 0.9rem; color: #ffd479; }
+#controls { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+button {
+  padding: 10px 14px; border-radius: 8px; border: 1px solid #33415e;
+  background: #22304e; color: #e8ecf4; font-size: 0.95rem; cursor: pointer;
+}
+button:hover:not(:disabled) { background: #2c3d61; }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+.hint { font-size: 0.75rem; color: #6d7890; line-height: 1.4; }
+@media (max-width: 760px) { #app { flex-direction: column; align-items: center; } #hud { width: 100%; max-width: 480px; } }

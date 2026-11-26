@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stackline</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <h1>Stackline</h1>
+        <div id="seed-badge" class="badge" title="Shareable daily seed"></div>
+      </header>
+      <section id="stage">
+        <canvas id="game-canvas" width="480" height="640" aria-label="Stackline game canvas"></canvas>
+      </section>
+      <aside id="hud">
+        <div class="stat"><span class="label">Score</span><span id="hud-score" class="value">0</span></div>
+        <div class="stat"><span class="label">Height</span><span id="hud-height" class="value">0</span></div>
+        <div class="stat"><span class="label">Undo</span><span id="hud-undo" class="value">ready</span></div>
+        <div id="status-line" class="status"></div>
+        <div id="controls">
+          <button id="btn-place" type="button">Place</button>
+          <button id="btn-undo" type="button">Undo</button>
+          <button id="btn-reset" type="button">Reset</button>
+        </div>
+        <p class="hint">Click the canvas or press Space to place the falling tile.</p>
+      </aside>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
