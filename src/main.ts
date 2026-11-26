@@ -1,5 +1,5 @@
 // Stackline UI: canvas rendering, game loop, HUD, controls, daily seed badge.
-import { createGame, tick, placeTile, undo, canUndo, reset, getScore, getHeight, type GameState } from './core/tower';
+import { createGame, tick, placeTile, undo, canUndo, reset, getScore, getHeight, getDifficulty, type GameState } from './core/tower';
 import { getDailySeed, getDailySeedString } from './core/daily';
 import { drawGame } from './ui/renderer';
 
@@ -13,6 +13,7 @@ const seedBadge = document.getElementById('seed-badge')!;
 const hudScore = document.getElementById('hud-score')!;
 const hudHeight = document.getElementById('hud-height')!;
 const hudUndo = document.getElementById('hud-undo')!;
+const hudSpeed = document.getElementById('hud-speed')!;
 const statusLine = document.getElementById('status-line')!;
 const btnPlace = document.getElementById('btn-place') as HTMLButtonElement;
 const btnUndo = document.getElementById('btn-undo') as HTMLButtonElement;
@@ -36,6 +37,8 @@ function cameraY(): number {
 function updateHud(): void {
   hudScore.textContent = String(getScore(state));
   hudHeight.textContent = String(getHeight(state));
+  const d = getDifficulty(getHeight(state));
+  hudSpeed.textContent = `${Math.round(d.speed)} u/s`;
   const undoReady = canUndo(state);
   hudUndo.textContent = undoReady ? 'ready' : 'used';
   btnUndo.disabled = !undoReady;

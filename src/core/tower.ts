@@ -49,17 +49,28 @@ export const SPEED_INCREMENT = 9; // per height level
 export const WOBBLE_INCREMENT = 1.5; // per height level
 export const MAX_WOBBLE = 14;
 
-function difficulty(height: number) {
+export interface Difficulty {
+  /** Target tile width in world units at this height. */
+  width: number;
+  /** Falling tile speed in world units per second. */
+  speed: number;
+  /** Wobble amplitude in world units (visual only). */
+  wobble: number;
+}
+
+/** Difficulty ramp for a given tower height (number of placed tiles). */
+export function getDifficulty(height: number): Difficulty {
+  const h = Math.max(0, height);
   return {
-    width: Math.max(MIN_WIDTH, BASE_WIDTH - height * WIDTH_DECAY),
-    speed: BASE_SPEED + height * SPEED_INCREMENT,
-    wobble: Math.min(MAX_WOBBLE, height * WOBBLE_INCREMENT),
+    width: Math.max(MIN_WIDTH, BASE_WIDTH - h * WIDTH_DECAY),
+    speed: BASE_SPEED + h * SPEED_INCREMENT,
+    wobble: Math.min(MAX_WOBBLE, h * WOBBLE_INCREMENT),
   };
 }
 
 function spawnFalling(state: GameState): FallingTile {
   const height = state.tiles.length - 1;
-  const d = difficulty(height);
+  const d = getDifficulty(height);
   const width = d.width * randFloat(state.rng, 0.9, 1.0);
   const dir: 1 | -1 = state.rng() < 0.5 ? -1 : 1;
   // Spawn at the edge opposite to direction of travel so it sweeps across.
