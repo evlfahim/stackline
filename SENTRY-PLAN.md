@@ -30,7 +30,7 @@ Core lives in src/core as a pure ESM module (createGame, placeTile, undo, getDai
 - [x] 2. Implement seeded RNG and daily seed derivation from the local date
 - [x] 3. Implement core tower model: tile spawn, placement, overlap cut, score, height
 - [x] 4. Implement undo stack and reset logic in core
-- [ ] 5. Implement localStorage leaderboard module (per-day and all-time)
+- [x] 5. Implement localStorage leaderboard module (per-day and all-time)
 - [ ] 6. Build canvas UI: falling tile, controls, HUD, daily seed badge
 - [ ] 7. Add game loop with speed/width/wobble difficulty ramp
 - [ ] 8. Add undo/reset/share-result UI and wire to core
