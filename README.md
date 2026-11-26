@@ -59,7 +59,8 @@ tests/         Vitest suite (RNG, daily seed, placement, undo, leaderboard, shar
 The core is a pure ESM module with no DOM imports, so it can be embedded in any host page or game shell:
 
 ```ts
-import { createGame, tick, placeTile, undo, canUndo, reset, getScore, getHeight, getDailySeed, getDailySeedString } from './src/core/tower';
+import { createGame, tick, placeTile, undo, canUndo, reset, getScore, getHeight } from './src/core/tower';
+import { getDailySeed, getDailySeedString } from './src/core/daily';
 import { addEntry, getDayLeaderboard, getAllTimeLeaderboard } from './src/core/leaderboard';
 import { buildShareText } from './src/core/share';
 ```

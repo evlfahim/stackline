@@ -36,6 +36,6 @@ Core lives in src/core as a pure ESM module (createGame, placeTile, undo, getDai
 - [x] 8. Add undo/reset/share-result UI and wire to core
 - [x] 9. Add tests for RNG, daily seed, undo, leaderboard, and placement rules
 - [x] 10. Write README with run instructions and plugin-wrapping guide
-- [ ] 11. Fix README plugin-wrapping snippet to import getDailySeed/getDailySeedString from './src/core/daily' (and re-export or document correctly)
+- [x] 11. Fix README plugin-wrapping snippet to import getDailySeed/getDailySeedString from './src/core/daily' (and re-export or document correctly)
 - [ ] 12. Add a test or smoke check that the documented plugin import paths resolve
 - [ ] 13. Verify result card/share box state after undo-from-game-over and document intended behavior
