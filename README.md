@@ -2,6 +2,17 @@
 
 A browser stacker where every day is a deterministic seeded run with one undo and a local leaderboard — players compare the same challenge instead of random luck.
 
+> **Screenshots:** none yet — the game is canvas-rendered and can be run locally (`npm run dev`). Screenshots will be added under `docs/screenshots/` once captured.
+
+## Why Stackline is better
+
+| Alternative | What it lacks | Stackline |
+| --- | --- | --- |
+| Generic stackers (random every run) | No shared daily challenge | Deterministic daily seed from the local date — everyone plays the same tower |
+| GameZone-style collections | No game-specific persistence | Per-day and all-time local leaderboard, saved locally |
+| PixelStacker-style visual tools | No competitive loop | Score, height, undo, share text, and a leaderboard built in |
+| Hardware/LED stackers | Not browser-playable | Runs in any browser, no install, no backend |
+
 ## Features
 
 - Seeded daily run derived from the local date (mulberry32 RNG), with a shareable seed string (`stackline-YYYY-MM-DD`)
@@ -12,11 +23,7 @@ A browser stacker where every day is a deterministic seeded run with one undo an
 - Result card / share text for daily runs
 - Pure core logic in `src/core` (no DOM imports) for plugin reuse
 
-## Stack
-
-TypeScript + Vite + Canvas 2D + Vitest. No backend or paid services.
-
-## Run it
+## Install and run
 
 ```sh
 npm install
@@ -33,6 +40,14 @@ npm run typecheck  # tsc --noEmit
 npm run build      # typecheck + production build to dist/
 npm run preview    # preview the production build
 ```
+
+## Tests
+
+```sh
+npm test
+```
+
+The suite covers RNG determinism, daily-seed derivation and parsing, placement rules, undo/reset, leaderboard add/sort/clear, share text, difficulty ramp, and plugin import-path resolution.
 
 ## How to play
 
