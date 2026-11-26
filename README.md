@@ -1,0 +1,99 @@
+# Stackline
+
+A browser stacker where every day is a deterministic seeded run with one undo and a local leaderboard — players compare the same challenge instead of random luck.
+
+## Features
+
+- Seeded daily run derived from the local date (mulberry32 RNG), with a shareable seed string (`stackline-YYYY-MM-DD`)
+- One undo per run plus reset
+- Local leaderboard in `localStorage` (per-day and all-time, top 10)
+- Difficulty ramp: speed, tile width, and wobble increase with height
+- Canvas 2D rendering with tile colors/patterns and smooth fall animation
+- Result card / share text for daily runs
+- Pure core logic in `src/core` (no DOM imports) for plugin reuse
+
+## Stack
+
+TypeScript + Vite + Canvas 2D + Vitest. No backend or paid services.
+
+## Run it
+
+```sh
+npm install
+npm run dev        # start the dev server
+```
+
+Then open the printed URL (default http://localhost:5173).
+
+Other scripts:
+
+```sh
+npm test           # run the Vitest suite
+npm run typecheck  # tsc --noEmit
+npm run build      # typecheck + production build to dist/
+npm run preview    # preview the production build
+```
+
+## How to play
+
+- Click the canvas, press **Space**, or press **Place** to drop the falling tile.
+- The tile overhang is cut; the tower grows. One **Undo** per run, plus **Reset**.
+- When the run ends, save your score to the leaderboard and copy the share text.
+
+## Project layout
+
+```
+src/core/      Pure ESM game logic (no DOM)
+  rng.ts         mulberry32 RNG, hashString, randInt/randFloat
+  daily.ts       Local-date seed derivation and seed-string parsing
+  tower.ts       Tower model: spawn, tick, placeTile, undo, reset, difficulty
+  leaderboard.ts localStorage-backed per-day and all-time leaderboards
+  share.ts       Share-text builder for daily runs
+src/ui/        Canvas renderer
+src/main.ts    UI wiring (controls, HUD, leaderboard panel, result card)
+tests/         Vitest suite (RNG, daily seed, placement, undo, leaderboard, share, difficulty)
+```
+
+## Plugin wrapping
+
+The core is a pure ESM module with no DOM imports, so it can be embedded in any host page or game shell:
+
+```ts
+import { createGame, tick, placeTile, undo, canUndo, reset, getScore, getHeight, getDailySeed, getDailySeedString } from './src/core/tower';
+import { addEntry, getDayLeaderboard, getAllTimeLeaderboard } from './src/core/leaderboard';
+import { buildShareText } from './src/core/share';
+```
+
+Usage sketch:
+
+```ts
+const seed = getDailySeed();           // deterministic for today's local date
+const game = createGame(seed);
+
+// in your rAF loop:
+tick(game, dt);                         // advance the falling tile
+
+// on input:
+placeTile(game);                        // cut overhang, grow tower
+if (canUndo(game)) undo(game);          // one undo per run
+reset(game);                            // fresh run, same seed
+
+// leaderboard (inject any StorageLike, e.g. window.localStorage):
+addEntry(storage, { name: 'You', score: getScore(game), height: getHeight(game), date: '2026-11-26', seed: getDailySeedString(), timestamp: Date.now() });
+getDayLeaderboard(storage, '2026-11-26');
+getAllTimeLeaderboard(storage);
+
+// share text:
+buildShareText({ seed: getDailySeedString(), score: getScore(game), height: getHeight(game), date: '2026-11-26' });
+```
+
+To ship as a plugin/embed:
+
+1. Keep `src/core` untouched — it has no DOM or browser globals.
+2. Import it from your host page (or bundle it with your own build) and render with your own canvas/DOM.
+3. Inject storage (`StorageLike`) into the leaderboard functions rather than touching `localStorage` directly.
+4. Drive `tick`/`placeTile` from your own loop and input handling; the core never touches the DOM.
+
+## Determinism
+
+`getDailySeed(date)` derives a 32-bit seed from the local `YYYY-MM-DD` string via `hashString`, so every player on the same local date gets the same tower challenge. The seed string (`stackline-YYYY-MM-DD`) is shareable and parseable via `parseSeedString`.
