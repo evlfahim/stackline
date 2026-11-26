@@ -26,7 +26,7 @@ TypeScript + Vite + Canvas 2D + Vitest, localStorage persistence, no backend or 
 Core lives in src/core as a pure ESM module (createGame, placeTile, undo, getDailySeed, leaderboard) with no DOM imports; wrap it as a browser plugin/embed by importing the core and rendering it in any host page or game shell.
 
 ## Steps
-- [ ] 1. Set up Vite + TypeScript + Vitest project with npm scripts and a passing smoke test
+- [x] 1. Set up Vite + TypeScript + Vitest project with npm scripts and a passing smoke test
 - [ ] 2. Implement seeded RNG and daily seed derivation from the local date
 - [ ] 3. Implement core tower model: tile spawn, placement, overlap cut, score, height
 - [ ] 4. Implement undo stack and reset logic in core
